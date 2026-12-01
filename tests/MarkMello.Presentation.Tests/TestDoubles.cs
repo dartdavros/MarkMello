@@ -97,7 +97,7 @@ internal sealed class StubCommandLineActivation : ICommandLineActivation
         => FileActivated?.Invoke(this, new FileActivationEventArgs(path));
 }
 
-internal sealed class InMemorySettingsStore : ISettingsStore
+internal sealed partial class InMemorySettingsStore : ISettingsStore
 {
     public ReadingPreferences Preferences { get; set; } = ReadingPreferences.Default;
 

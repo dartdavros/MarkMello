@@ -26,6 +26,7 @@
           <views:MarkdownDocumentView Name="DocumentView"
                                       Document="{Binding RenderedDocument}"
                                       SourceText="{Binding SourceText}"
+                                      IsReadOnly="{Binding IsReadOnly}"
                                       DocumentPadding="72,96,72,160"
                                       ReadingPreferences="{Binding DocumentReadingPreferences}"
                                       ImageSourceResolver="{Binding ImageSourceResolver}"

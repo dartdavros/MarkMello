@@ -108,6 +108,7 @@ public sealed partial class MarkdownDocumentView : UserControl
     static MarkdownDocumentView()
     {
         DocumentProperty.Changed.AddClassHandler<MarkdownDocumentView>((view, _) => view.Rebuild());
+        IsReadOnlyProperty.Changed.AddClassHandler<MarkdownDocumentView>((view, _) => view.StopInlineEditingIfReadOnly());
         ImageSourceResolverProperty.Changed.AddClassHandler<MarkdownDocumentView>((view, _) => view.RebuildFromScratch());
         DocumentPaddingProperty.Changed.AddClassHandler<MarkdownDocumentView>((view, _) => view.ApplyDocumentPadding());
         ReadingPreferencesProperty.Changed.AddClassHandler<MarkdownDocumentView>((view, _) => view.RefreshForReadingPreferencesChange());

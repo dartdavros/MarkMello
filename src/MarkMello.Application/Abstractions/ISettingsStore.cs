@@ -18,6 +18,10 @@ public interface ISettingsStore
     ValueTask<WindowBorderMode> LoadWindowBorderModeAsync(CancellationToken cancellationToken = default);
     ValueTask SaveWindowBorderModeAsync(WindowBorderMode mode, CancellationToken cancellationToken = default);
 
+    event EventHandler<ViewerPreferences>? ViewerPreferencesChanged;
+    ValueTask<ViewerPreferences> LoadViewerPreferencesAsync(CancellationToken cancellationToken = default);
+    ValueTask SaveViewerPreferencesAsync(ViewerPreferences preferences, CancellationToken cancellationToken = default);
+
     ValueTask<AppLanguage> LoadLanguageAsync(CancellationToken cancellationToken = default);
     ValueTask SaveLanguageAsync(AppLanguage language, CancellationToken cancellationToken = default);
 

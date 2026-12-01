@@ -10,7 +10,7 @@
       <Border
               Classes="mm-settings-panel mm-popover-left mm-app-settings-panel"
               Width="320">
-        <StackPanel>
+        <Grid RowDefinitions="Auto,*">
           <Border Classes="mm-settings-head-shell">
             <Grid ColumnDefinitions="Auto,*,Auto"
                   ColumnSpacing="12">
@@ -45,6 +45,9 @@
             </Grid>
           </Border>
 
+          <ScrollViewer Grid.Row="1"
+                        HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
           <Border Classes="mm-settings-body-shell">
             <StackPanel Spacing="0">
               <Border Classes="mm-setting-row">
@@ -113,6 +116,20 @@
                     StartPoint="0,0.5"
                     EndPoint="1,0.5" />
 
+              <views:BinarySettingView Label="{Binding ReadOnlyLabel}"
+                                       OnLabel="{Binding WindowBorderOn}"
+                                       OffLabel="{Binding WindowBorderOff}"
+                                       Value="{Binding IsReadOnly, Mode=TwoWay}" />
+
+              <Line Classes="mm-setting-divider" StartPoint="0,0.5" EndPoint="1,0.5" />
+
+              <views:BinarySettingView Label="{Binding StatusBarsLabel}"
+                                       OnLabel="{Binding WindowBorderOn}"
+                                       OffLabel="{Binding WindowBorderOff}"
+                                       Value="{Binding ShowStatusBars, Mode=TwoWay}" />
+
+              <Line Classes="mm-setting-divider" StartPoint="0,0.5" EndPoint="1,0.5" />
+
               <views:UpdateSettingsView />
 
               <Line Classes="mm-setting-divider"
@@ -137,6 +154,7 @@
               </Button>
             </StackPanel>
           </Border>
-        </StackPanel>
+          </ScrollViewer>
+        </Grid>
       </Border>
 </UserControl>

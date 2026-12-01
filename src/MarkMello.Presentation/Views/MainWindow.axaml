@@ -557,6 +557,7 @@
         </ContentControl>
 
         <Border Classes="mm-status"
+                IsVisible="{Binding ShowStatusBars}"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Bottom"
                 Padding="20,0,20,14"

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:MarkMello.Presentation.Controls"
+             x:Class="MarkMello.Presentation.Views.BinarySettingView"
+             x:Name="Row">
+  <Border Classes="mm-setting-row">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Classes="mm-setting-label"
+                 VerticalAlignment="Center"
+                 TextWrapping="Wrap"
+                 Text="{Binding Label, ElementName=Row}" />
+      <Border Grid.Column="1" Classes="mm-segmented" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="1">
+          <controls:SegmentedRadioButton Classes="mm-segmented-item"
+                                         IsChecked="{Binding Value, ElementName=Row, Mode=OneWay}"
+                                         Click="OnEnableClick">
+            <TextBlock Text="{Binding OnLabel, ElementName=Row}" />
+          </controls:SegmentedRadioButton>
+          <controls:SegmentedRadioButton Classes="mm-segmented-item"
+                                         IsChecked="{Binding !Value, ElementName=Row, Mode=OneWay}"
+                                         Click="OnDisableClick">
+            <TextBlock Text="{Binding OffLabel, ElementName=Row}" />
+          </controls:SegmentedRadioButton>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+</UserControl>

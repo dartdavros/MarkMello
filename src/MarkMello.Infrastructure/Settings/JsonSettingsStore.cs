@@ -11,7 +11,7 @@ namespace MarkMello.Infrastructure.Settings;
 /// from the platform config directory and falls back to safe defaults if the
 /// file is missing or corrupted.
 /// </summary>
-public sealed class JsonSettingsStore : ISettingsStore
+public sealed partial class JsonSettingsStore : ISettingsStore
 {
     private readonly Lock _gate = new();
     private readonly string _settingsFilePath;
@@ -262,6 +262,7 @@ public sealed class JsonSettingsStore : ISettingsStore
                         _sidebarWidth = WorkspaceSidebarWidth.Normalize(fileModel.SidebarWidth);
                         _session = fileModel.Session ?? WorkspaceSessionState.Empty;
                         _outline = OutlinePreferences.Normalize(fileModel.Outline);
+                        _viewerPreferences = fileModel.Viewer ?? ViewerPreferences.Default;
                     }
                 }
             }
@@ -276,6 +277,7 @@ public sealed class JsonSettingsStore : ISettingsStore
             _sidebarWidth = WorkspaceSidebarWidth.Default;
             _session = WorkspaceSessionState.Empty;
             _outline = OutlinePreferences.Default;
+            _viewerPreferences = ViewerPreferences.Default;
         }
         finally
         {
@@ -304,7 +306,8 @@ public sealed class JsonSettingsStore : ISettingsStore
                 _windowBorder,
                 _sidebarWidth,
                 _session,
-                _outline);
+                _outline,
+                _viewerPreferences);
             var json = JsonSerializer.Serialize(
                 fileModel,
                 MarkMelloJsonSerializerContext.Default.SettingsFileModel);

@@ -22,7 +22,7 @@ namespace MarkMello.Presentation.Tests;
 /// как в <see cref="MainWindow"/>.
 /// </summary>
 [Collection(AvaloniaHeadlessTestGroup.Name)]
-public sealed class QuickInlineEditingScenarioTests
+public sealed partial class QuickInlineEditingScenarioTests
 {
     private const string FirstContent = "First paragraph of the document.\n\nSecond paragraph.\n";
     private const string SecondContent = "Another file.\n";
@@ -207,7 +207,7 @@ public sealed class QuickInlineEditingScenarioTests
         public MarkdownDocumentView DocumentView
             => Viewer.GetVisualDescendants().OfType<MarkdownDocumentView>().Single();
 
-        public static async Task<Scenario> CreateAsync(bool openSecondTab = false)
+        public static async Task<Scenario> CreateAsync(bool openSecondTab = false, bool enableInlineEditing = true)
         {
             var directory = Path.Combine(Path.GetTempPath(), "MarkMello.Tests", "quick-inline");
             var firstPath = Path.Combine(directory, "first.md");
@@ -238,6 +238,11 @@ public sealed class QuickInlineEditingScenarioTests
                 static () => new FakeWorkspaceWatcher(),
                 new RecordingWindowLauncher());
 
+            if (enableInlineEditing)
+            {
+                viewModel.IsReadOnly = false;
+            }
+
             if (openSecondTab)
             {
                 await viewModel.OpenPathAsync(secondPath).ConfigureAwait(true);
@@ -252,6 +257,7 @@ public sealed class QuickInlineEditingScenarioTests
             AddKeyBinding(window, Key.E, viewModel.ToggleEditModeCommand);
             AddKeyBinding(window, Key.W, viewModel.CloseActiveTabCommand);
             window.KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.F5), Command = viewModel.ReloadCommand });
+            window.KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Escape), Command = viewModel.ClearErrorCommand });
             window.Show();
             await SettleAsync().ConfigureAwait(true);
 

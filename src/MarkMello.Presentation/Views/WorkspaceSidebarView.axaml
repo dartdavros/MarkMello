@@ -573,7 +573,7 @@
           <TextBlock Text="{Binding SidebarSearchTruncated}"
                      TextWrapping="Wrap" />
         </Border>
-        <Border Classes="mm-sidebar-footer">
+        <Border Classes="mm-sidebar-footer" IsVisible="{Binding ShowStatusBars}">
           <Panel>
             <TextBlock IsVisible="{Binding Workspace.HasSearchQuery}"
                        Text="{Binding SidebarSearchReset}" />
