@@ -1,28 +1,24 @@
-![MarkMello](assets/cover.png)
+![MarkMello's winter welcome screen in dark mode](assets/cover.png)
 
 # MarkMello
 
 [Website](https://markmello.ru) · [Telegram](https://t.me/mark_mello)
 
-**MarkMello is an application for quickly opening and reading Markdown files, with an additional editing mode.**
+**MarkMello is a desktop Markdown reader with an optional editor for Windows, macOS, and Linux.**
 
-## What MarkMello can do
+## Features
 
-MarkMello allows you to:
+- Open files in reading view, keep several documents open in tabs, and browse a folder in the file tree.
+- Jump to headings with the document outline and search the current file.
+- Render Mermaid diagrams and GitHub-style Markdown alerts in the reading view.
+- Adjust the theme, font, line spacing, and document width. The welcome screen chooses a wallpaper based on the season and theme.
+- Open **Settings** from the main menu to hide **Status bars** or open **Advanced settings**.
 
-- quickly open Markdown files in reading mode;
-- adjust the reading experience: theme, font size, line height, and document width;
-- switch to editing mode when needed and make changes to the file.
-
-## How it differs from regular Markdown editors
-
-MarkMello opens the file for reading first.
-
-Editing is not the primary startup mode: it is enabled manually when you need to make changes.
+Choose **Edit** in the toolbar to switch to the Markdown editor. Inline editing in reading view is off by default. Turn off **Read-only** in the main menu's **Settings** to enable it.
 
 ## Installation
 
-Download the latest build from [Releases](../../releases/latest).
+Download the latest build from [GitHub Releases](https://github.com/dartdavros/MarkMello/releases/latest).
 
 ### Windows
 
@@ -47,16 +43,16 @@ chmod +x MarkMello-linux-x86_64.AppImage
 ./MarkMello-linux-x86_64.AppImage
 ```
 
-The AppImage needs FUSE to mount itself. Distributions that ship only FUSE 3 need
-`libfuse2` installed, or you can run the file with `--appimage-extract-and-run`.
+If the AppImage reports a FUSE error, install the FUSE 2 compatibility package
+for your distribution. On Ubuntu 24.04 it is called `libfuse2t64`. See the
+[AppImage FUSE guide](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
+You can also launch the file with `--appimage-extract-and-run`.
 
-## Temporary unsigned builds
+## First launch on Windows and macOS
 
-Current public MarkMello builds are temporarily distributed without a developer signature. Because of that, Windows or macOS may show a warning on first launch.
+The current Windows installers are unsigned. The macOS builds use an ad-hoc signature and ship without Apple notarization. Windows or macOS may show a warning on first launch.
 
-This is a temporary distribution pipeline limitation. Developer signing and the normal notarization/signing chain will be added in the future.
-
-### Windows: bypass SmartScreen
+### Windows SmartScreen
 
 If Windows shows a SmartScreen warning:
 
@@ -69,7 +65,7 @@ If Windows marked the downloaded file as blocked:
 2. Enable `Unblock`, if the option is available.
 3. Apply the changes and run the installer again.
 
-### macOS: bypass Gatekeeper
+### macOS Gatekeeper
 
 If macOS says the app is damaged, cannot be verified, or cannot be opened because it is from an unknown developer:
 
@@ -113,14 +109,24 @@ dotnet run --project ./src/MarkMello.Desktop/MarkMello.Desktop.csproj -- ./sampl
 | Action | Windows / Linux | macOS |
 | --- | --- | --- |
 | Open file | `Ctrl+O` | `Cmd+O` |
+| Open folder | `Ctrl+Shift+O` | `Cmd+Shift+O` |
+| Toggle the file tree | `Ctrl+B` | `Cmd+B` |
+| Toggle the document outline | `Ctrl+Shift+B` | `Cmd+Shift+B` |
+| Close the active tab | `Ctrl+W` | `Cmd+W` |
 | Toggle editing mode | `Ctrl+E` | `Cmd+E` |
+| Exit editing mode | `Esc` | `Esc` |
 | Find in document | `Ctrl+F` | `Cmd+F` |
+| Open reading preferences | `Ctrl+,` | `Cmd+,` |
 | Save | `Ctrl+S` | `Cmd+S` |
 | Save as | `Ctrl+Shift+S` | `Cmd+Shift+S` |
 
 ## Ideas and suggestions
 
-Have an idea or suggestion? Share it in [GitHub Discussions: Ideas](https://github.com/dartdavros/MarkMello/discussions/categories/ideas).
+Post feature ideas and suggestions in [GitHub Discussions: Ideas](https://github.com/dartdavros/MarkMello/discussions/categories/ideas). Reserve [GitHub Issues](https://github.com/dartdavros/MarkMello/issues) for bug reports.
+
+## Contributing
+
+Read the [contributing guide](CONTRIBUTING.md) before starting work or opening a pull request.
 
 ## License
 
@@ -134,3 +140,11 @@ Diagram support in MarkMello is built on open-source projects:
 
 - [Naiad](https://github.com/Papyrine/Naiad) — a .NET library that renders Mermaid diagrams to SVG in-process, without a browser or external runtime. Built from MIT-licensed sources using a [pinned MarkMello fork](https://github.com/dartdavros/Naiad/tree/codex/subgraph-directions-net10); see [dependency notes](docs/dependencies/naiad.md).
 - [Mermaid](https://github.com/mermaid-js/mermaid) — diagram syntax and specification.
+
+## Thanks to our contributors
+
+Thank you to everyone who contributes code, reports bugs, tests releases, and shares ideas.
+
+[![MarkMello contributor avatars](https://contrib.rocks/image?repo=dartdavros/MarkMello)](https://github.com/dartdavros/MarkMello/graphs/contributors)
+
+[View contributors on GitHub](https://github.com/dartdavros/MarkMello/graphs/contributors).
