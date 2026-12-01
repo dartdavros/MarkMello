@@ -25,6 +25,8 @@
     <AvaloniaResource Include="Assets\Images\**\*.png" />
     <AvaloniaResource Include="..\..\assets\backgrounds\autumn\*.png"
                       Link="Assets\Images\Welcome\%(Filename)%(Extension)" />
+    <AvaloniaResource Include="..\..\assets\backgrounds\winter\*.webp"
+                      Link="Assets\Images\Welcome\%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

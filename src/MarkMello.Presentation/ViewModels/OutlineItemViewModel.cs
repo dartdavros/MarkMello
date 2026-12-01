@@ -41,6 +41,10 @@ public sealed partial class OutlineItemViewModel : ObservableObject
 
     public bool IsTopLevel => Level == 1;
 
+    public bool HasCustomFontSize => FontSize != OutlinePreferences.Default.GetFontSize(Level);
+
+    public bool HasCustomLineHeight => LineBoxHeight != FontSize * OutlinePreferences.DefaultLineHeight;
+
     /// <summary>Идентичность пункта: уровень, текст и порядковый номер такой пары в документе.</summary>
     internal string Key { get; }
 
@@ -55,10 +59,13 @@ public sealed partial class OutlineItemViewModel : ObservableObject
     private bool _isActive;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCustomFontSize))]
+    [NotifyPropertyChangedFor(nameof(HasCustomLineHeight))]
     private double _fontSize;
 
     /// <summary>Высота строки текста: размер × межстрочный интервал (Rule 11).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCustomLineHeight))]
     private double _lineBoxHeight;
 
     partial void OnIsExpandedChanged(bool value) => _expansionChanged(this);

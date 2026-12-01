@@ -145,7 +145,8 @@ public sealed partial class MarkdownDocumentView
             return;
         }
 
-        var shouldTryQuickEdit = !_isDraggingSelection
+        var shouldTryQuickEdit = !IsReadOnly
+            && !_isDraggingSelection
             && !_quickInlineEditingController.HasActiveEditor
             && _pressedLink is null
             && _pressedFragment is not null
@@ -178,7 +179,7 @@ public sealed partial class MarkdownDocumentView
 
         _pendingQuickEditAction = () =>
         {
-            if (!_quickInlineEditingController.HasActiveEditor && !HasSelection)
+            if (!IsReadOnly && !_quickInlineEditingController.HasActiveEditor && !HasSelection)
             {
                 _quickInlineEditingController.BeginQuickEdit(fragment, localPosition, _sourceLineAnchors, _root);
             }

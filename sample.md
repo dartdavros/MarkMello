@@ -59,11 +59,11 @@ Changes apply instantly. No restart, no reflow jank.
 
 ## Edit mode
 
-Edit mode is deliberately behind a single action. Press `Ctrl+E` or click the edit glyph in the bottom bar to open a split view with the source on the left and the rendered preview on the right. The divider is draggable.
+Select **Edit** in the toolbar at the top of the reading view, or press `Ctrl+E` (`Cmd+E` on macOS). The editor shows the Markdown source on the left and the rendered preview on the right. Drag the divider to resize the panes.
 
-> Edit mode loads lazily. Until you activate it, none of the editor subsystem is in memory.
+Press `Esc` to return to reading view. MarkMello prompts you if you have unsaved changes.
 
-When you leave edit mode, MarkMello returns to the clean reading view it started with.
+To edit individual blocks directly in reading view, open **Settings** from the main menu and turn off **Read-only**.
 
 ## Alerts
 
@@ -111,11 +111,7 @@ stateDiagram-v2
 
 ## Keyboard shortcuts
 
-- `Ctrl+O` — open file
-- `Ctrl+E` — toggle edit mode
-- `Ctrl+,` — preferences
-- `Ctrl+=` / `Ctrl+-` — zoom text
-- `F11` — fullscreen reading
+See the [keyboard shortcuts in the README](README.md#keyboard-shortcuts).
 
 ## Principles
 

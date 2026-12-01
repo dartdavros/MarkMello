@@ -331,6 +331,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         StopUpdateNotification();
+        StopSidebarAnimations();
         DetachFindBar();
         DetachFindHost();
 
@@ -341,6 +342,7 @@ public partial class MainWindow : Window
         PropertyChanged -= OnWindowAvaloniaPropertyChanged;
         _viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         _viewModel.CloseRequested -= OnViewModelCloseRequested;
+        _viewModel.StopObservingViewerPreferences();
         base.OnClosed(e);
     }
 
@@ -464,23 +466,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private async void OnSidebarSplitterDragCompleted(object? sender, VectorEventArgs e)
-    {
-        try
-        {
-            if (SidebarLayout is { ColumnDefinitions: { Count: > 0 } columns })
-            {
-                _viewModel.SidebarWidth = WorkspaceSidebarWidth.Normalize(columns[0].Width.Value);
-            }
-
-            await _viewModel.PersistSidebarWidthAsync();
-        }
-        catch
-        {
-            // Не сохранили ширину — не повод ронять окно.
-        }
-    }
-
     private readonly record struct DroppedTarget(string Path, bool IsDirectory);
 
     private static DroppedTarget? TryGetDroppedTarget(DragEventArgs e)
@@ -511,33 +496,6 @@ public partial class MainWindow : Window
 
         return null;
     }
-
-    /// <summary>
-    /// Ширина сайдбара живёт на колонке: GridSplitter двигает колонку, а не контент,
-    /// поэтому фиксированная ширина у самого сайдбара оставляла рядом пустую полосу,
-    /// а перетаскивание не доходило до view-model. Скрытый сайдбар схлопывает колонку
-    /// в ноль — минимум из макета в этот момент не действует.
-    /// </summary>
-    private void SyncSidebarColumn()
-    {
-        if (SidebarLayout is not { ColumnDefinitions: { Count: > 0 } columns })
-        {
-            return;
-        }
-
-        var (minWidth, width) = CalculateSidebarColumn(_viewModel.ShowsSidebar, _viewModel.SidebarWidth);
-        columns[0].MinWidth = minWidth;
-        columns[0].Width = width;
-    }
-
-    /// <summary>
-    /// Скрытый сайдбар схлопывает колонку в ноль вместе с минимумом: иначе от него
-    /// осталась бы пустая полоса шириной 220.
-    /// </summary>
-    internal static (double MinWidth, GridLength Width) CalculateSidebarColumn(bool showsSidebar, double sidebarWidth)
-        => showsSidebar
-            ? (WorkspaceSidebarWidth.Minimum, new GridLength(WorkspaceSidebarWidth.Normalize(sidebarWidth)))
-            : (0d, new GridLength(0));
 
     private void UpdateWindowBorder()
     {

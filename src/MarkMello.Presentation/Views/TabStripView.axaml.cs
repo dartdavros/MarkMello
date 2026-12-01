@@ -1,5 +1,8 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data.Converters;
 using Avalonia.Input;
+using MarkMello.Presentation.Controls;
 using MarkMello.Presentation.ViewModels;
 
 namespace MarkMello.Presentation.Views;
@@ -10,6 +13,12 @@ namespace MarkMello.Presentation.Views;
 /// </summary>
 public partial class TabStripView : UserControl
 {
+    public const double StripHeight = 34;
+    public static Thickness TabInsets { get; } = new(ActiveTabChrome.LowerRadius, 0);
+    public static Thickness TabCurveOutset { get; } = new(-ActiveTabChrome.LowerRadius, 0);
+    public static CornerRadius TabTopCorners { get; } = new(ActiveTabChrome.LowerRadius, ActiveTabChrome.LowerRadius, 0, 0);
+    public static FuncValueConverter<bool, int> ActiveTabZIndexConverter { get; } = new(isActive => isActive ? 1 : 0);
+
     public TabStripView()
     {
         InitializeComponent();
@@ -20,7 +29,7 @@ public partial class TabStripView : UserControl
         if (DataContext is ShellViewModel viewModel)
         {
             // Ширина полосы — единственное, что решает, сколько вкладок помещается.
-            viewModel.OpenDocuments.AvailableWidth = e.NewSize.Width;
+            viewModel.OpenDocuments.AvailableWidth = Math.Max(1, e.NewSize.Width - TabInsets.Left - TabInsets.Right);
         }
     }
 

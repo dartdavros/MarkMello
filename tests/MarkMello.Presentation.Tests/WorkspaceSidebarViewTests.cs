@@ -49,7 +49,7 @@ public sealed class WorkspaceSidebarViewTests
 
             var rootLabel = window.GetVisualDescendants()
                 .OfType<TextBlock>()
-                .Single(block => block.Classes.Contains("mm-sidebar-root"));
+                .Single(block => block.Classes.Contains("mm-navigation-header"));
 
             Assert.Equal("docs", rootLabel.Text);
 

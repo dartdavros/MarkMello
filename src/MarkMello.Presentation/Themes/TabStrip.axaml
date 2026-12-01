@@ -1,8 +1,9 @@
-  <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:views="using:MarkMello.Presentation.Views">
     <!-- ======================= Полоса вкладок ======================= -->
 
     <Style Selector="Border.mm-tab-strip">
-      <Setter Property="Height" Value="34" />
+      <Setter Property="Height" Value="{x:Static views:TabStripView.StripHeight}" />
       <Setter Property="Background" Value="{DynamicResource MmTitleBarBrush}" />
       <Setter Property="BorderBrush" Value="{DynamicResource MmBorderSoftBrush}" />
     </Style>
@@ -15,7 +16,7 @@
       <Setter Property="ClipToBounds" Value="True" />
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="CornerRadius" Value="6,6,0,0" />
+      <Setter Property="CornerRadius" Value="{x:Static views:TabStripView.TabTopCorners}" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
     </Style>
     <Style Selector="Border.mm-tab:pointerover">
@@ -23,8 +24,8 @@
     </Style>
     <!-- Активная вкладка соединяется с областью документа без разделителя. -->
     <Style Selector="Border.mm-tab.active">
-      <Setter Property="Background" Value="{DynamicResource MmBackgroundBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource MmBorderSoftBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
       <Setter Property="BorderThickness" Value="1,1,1,0" />
     </Style>
 

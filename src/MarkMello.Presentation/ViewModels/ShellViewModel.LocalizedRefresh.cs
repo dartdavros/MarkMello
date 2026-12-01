@@ -14,6 +14,8 @@ public partial class ShellViewModel
 
         OnPropertyChanged(nameof(EditToggleLabel));
         OnPropertyChanged(nameof(EditShortcutLabel));
+        OnPropertyChanged(nameof(ReadOnlyLabel));
+        OnPropertyChanged(nameof(StatusBarsLabel));
         OnPropertyChanged(nameof(NextThemeHint));
         OnPropertyChanged(nameof(FindResultLabel));
         OnPropertyChanged(nameof(UpdateActionHint));

@@ -28,6 +28,7 @@ public partial class MainWindow
     private OutlineViewModel? _attachedOutline;
     private IOutlineNavigationHost? _outlineHost;
     private bool _outlineHostRefreshScheduled;
+    private SidebarSlide? _leftOutlineSlide;
 
     private void SyncOutlineColumns()
     {
@@ -40,7 +41,16 @@ public partial class MainWindow
         var preferences = _viewModel.OutlinePreferences;
         var leftVisible = _viewModel.OutlineLeftContent is not null;
         var rightVisible = _viewModel.OutlineRightContent is not null;
-        SetOutlineColumn(leftColumns[OutlineLeftColumn], leftVisible, preferences.Width);
+        var left = leftColumns[OutlineLeftColumn];
+        left.MaxWidth = OutlinePreferences.MaxWidth;
+        _leftOutlineSlide ??= new SidebarSlide(
+            left, OutlineLeftViewport, OutlineLeftHost, OutlineLeftSplitter,
+            visible => Classes.Set("has-left-outline", visible));
+        _leftOutlineSlide.Update(
+            _viewModel.OutlineLeftContent,
+            OutlinePreferences.NormalizeWidth(preferences.Width),
+            OutlinePreferences.MinWidth,
+            animate: IsVisible && _viewModel.IsViewer && preferences.Side == OutlinePanelSide.Left);
         SetOutlineColumn(columns[OutlineRightColumn], rightVisible, preferences.Width);
 
         // Охрана от схлопывания документа: обе границы файлов и правого оглавления двигают

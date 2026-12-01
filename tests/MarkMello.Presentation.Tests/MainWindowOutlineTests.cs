@@ -38,7 +38,7 @@ public sealed class MainWindowOutlineTests(AvaloniaHeadlessFixture fixture)
     [Fact]
     public Task PanelOnTheLeftGivesWidthToLeftColumnOnly()
     {
-        return RunWithWindowAsync(outlineVisible: false, (shell, window) =>
+        return RunWithWindowAsync(outlineVisible: false, async (shell, window) =>
         {
             shell.OutlinePreferences = shell.OutlinePreferences with
             {
@@ -46,6 +46,7 @@ public sealed class MainWindowOutlineTests(AvaloniaHeadlessFixture fixture)
                 Side = OutlinePanelSide.Left,
                 Width = 300
             };
+            await WaitForLeftOutlineLayoutAsync(shell, window);
 
             var columns = GetColumns(window);
             var left = GetLeftColumns(window);
@@ -79,18 +80,20 @@ public sealed class MainWindowOutlineTests(AvaloniaHeadlessFixture fixture)
     [Fact]
     public Task ToggleCommandShowsAndHidesTheColumns()
     {
-        return RunWithWindowAsync(outlineVisible: false, (shell, window) =>
+        return RunWithWindowAsync(outlineVisible: false, async (shell, window) =>
         {
             var columns = GetColumns(window);
             var left = GetLeftColumns(window);
             AssertCollapsed(left[OutlineLeftColumn]);
 
             shell.ToggleOutlineCommand.Execute(null);
+            await WaitForLeftOutlineLayoutAsync(shell, window);
 
             Assert.Equal(shell.OutlinePreferences.Width, left[OutlineLeftColumn].Width.Value);
             Assert.Equal(OutlinePreferences.MinWidth, left[OutlineLeftColumn].MinWidth);
 
             shell.ToggleOutlineCommand.Execute(null);
+            await WaitForLeftOutlineLayoutAsync(shell, window);
 
             AssertCollapsed(left[OutlineLeftColumn]);
             AssertCollapsed(columns[OutlineRightColumn]);
@@ -153,6 +156,13 @@ public sealed class MainWindowOutlineTests(AvaloniaHeadlessFixture fixture)
     }
 
     private Task RunWithWindowAsync(bool outlineVisible, Action<ShellViewModel, MainWindow> body)
+        => RunWithWindowAsync(outlineVisible, (shell, window) =>
+        {
+            body(shell, window);
+            return Task.CompletedTask;
+        });
+
+    private Task RunWithWindowAsync(bool outlineVisible, Func<ShellViewModel, MainWindow, Task> body)
     {
         return fixture.RunAsync(async () =>
         {
@@ -170,14 +180,29 @@ public sealed class MainWindowOutlineTests(AvaloniaHeadlessFixture fixture)
                 Dispatcher.UIThread.RunJobs();
                 shell.OutlinePreferences = shell.OutlinePreferences with { IsVisible = outlineVisible };
                 Dispatcher.UIThread.RunJobs();
+                await WaitForLeftOutlineLayoutAsync(shell, window);
 
-                body(shell, window);
+                await body(shell, window);
             }
             finally
             {
                 window.Close();
             }
         });
+    }
+
+    internal static async Task WaitForLeftOutlineLayoutAsync(ShellViewModel shell, MainWindow window)
+    {
+        var visible = shell.OutlineLeftContent is not null;
+        var targetWidth = visible ? shell.OutlinePreferences.Width : 0;
+        var column = GetLeftColumns(window)[OutlineLeftColumn];
+        var host = window.FindControl<ContentControl>("OutlineLeftHost")!;
+        var splitter = window.FindControl<GridSplitter>("OutlineLeftSplitter")!;
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+        while (column.Width.Value != targetWidth || splitter.IsVisible != visible || (host.Content is not null) != visible)
+        {
+            await Task.Delay(15, timeout.Token);
+        }
     }
 
     private static ColumnDefinitions GetColumns(MainWindow window)

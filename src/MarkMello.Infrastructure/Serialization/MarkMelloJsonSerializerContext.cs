@@ -17,6 +17,7 @@ namespace MarkMello.Infrastructure.Serialization;
     WriteIndented = true)]
 [JsonSerializable(typeof(SettingsFileModel))]
 [JsonSerializable(typeof(ReadingPreferences))]
+[JsonSerializable(typeof(ViewerPreferences))]
 [JsonSerializable(typeof(WindowPlacement))]
 [JsonSerializable(typeof(WorkspaceSessionState))]
 [JsonSerializable(typeof(OutlinePreferences))]

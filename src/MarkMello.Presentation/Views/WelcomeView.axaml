@@ -12,13 +12,19 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <ImageBrush x:Key="MmWelcomeBackgroundBrush"
+          <ImageBrush x:Key="MmWelcomeAutumnBackgroundBrush"
                       Source="avares://MarkMello.Presentation/Assets/Images/Welcome/autumn-light.png"
+                      Stretch="UniformToFill" />
+          <ImageBrush x:Key="MmWelcomeWinterBackgroundBrush"
+                      Source="avares://MarkMello.Presentation/Assets/Images/Welcome/winter-light.webp"
                       Stretch="UniformToFill" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <ImageBrush x:Key="MmWelcomeBackgroundBrush"
+          <ImageBrush x:Key="MmWelcomeAutumnBackgroundBrush"
                       Source="avares://MarkMello.Presentation/Assets/Images/Welcome/autumn-dark.png"
+                      Stretch="UniformToFill" />
+          <ImageBrush x:Key="MmWelcomeWinterBackgroundBrush"
+                      Source="avares://MarkMello.Presentation/Assets/Images/Welcome/winter-dark.webp"
                       Stretch="UniformToFill" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
@@ -26,7 +32,6 @@
   </UserControl.Resources>
 
   <Grid Name="WelcomeBackgroundSurface"
-        Background="{DynamicResource MmWelcomeBackgroundBrush}"
         ClipToBounds="True">
   <controls:WelcomePanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="6"

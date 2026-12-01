@@ -70,12 +70,7 @@
               <views:ReadingTypographyControlsView />
               <views:ReadingLayoutSettingsView />
               <Line Classes="mm-setting-divider" StartPoint="0,0.5" EndPoint="1,0.5" />
-              <Button Classes="mm-menu-item" Click="OnAdvancedSettingsClick">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                  <TextBlock Classes="mm-setting-label" TextWrapping="Wrap" Text="{Binding AdvancedReadingLabel}" />
-                  <TextBlock Grid.Column="1" Classes="mm-setting-meta" Text="{Binding MetaOpen}" />
-                </Grid>
-              </Button>
+              <views:AdvancedReadingSettingsLinkView />
             </StackPanel>
           </Border>
           </ScrollViewer>

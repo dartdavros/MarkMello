@@ -473,6 +473,7 @@ public partial class ShellViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         ReadingPreferences = await _settings.LoadPreferencesAsync().ConfigureAwait(true);
+        await InitializeViewerPreferencesAsync().ConfigureAwait(true);
         await LoadOutlinePreferencesAsync().ConfigureAwait(true);
 
         var savedLanguage = await _settings.LoadLanguageAsync().ConfigureAwait(true);
@@ -784,35 +785,6 @@ public partial class ShellViewModel : ObservableObject
     private void CloseOverlay()
     {
         CloseOverlayCore();
-    }
-
-    [RelayCommand]
-    private void ClearError()
-    {
-        if (IsFindBarOpen)
-        {
-            IsFindBarOpen = false;
-            return;
-        }
-
-        if (IsDirtyPromptOpen)
-        {
-            CancelDirtyPrompt();
-            return;
-        }
-
-        if (HasOpenOverlay)
-        {
-            CloseOverlayCore();
-            return;
-        }
-
-        if (State == ViewState.LoadError)
-        {
-            State = Document is null ? ViewState.NoDocument : ViewState.Viewing;
-            ClearLoadError();
-            RefreshWindowTitle();
-        }
     }
 
     public async Task OpenDroppedFileAsync(string path)
