@@ -12,22 +12,9 @@
   <!-- Стили открытой папки живут здесь, а не в глобальном словаре: в single-file
        режиме этот контрол не создаётся, и парсить их незачем. -->
   <UserControl.Styles>
+    <StyleInclude Source="/Themes/NavigationTree.axaml" />
     <!-- ======================= Сайдбар открытой папки ======================= -->
 
-    <Style Selector="Border.mm-sidebar">
-      <Setter Property="Background" Value="{DynamicResource MmSurfaceBrush}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource MmBorderBrush}" />
-      <Setter Property="BorderThickness" Value="0,0,1,0" />
-    </Style>
-
-    <Style Selector="TextBlock.mm-sidebar-root">
-      <Setter Property="FontFamily" Value="{DynamicResource MmDocumentSansFontFamily}" />
-      <Setter Property="FontSize" Value="{DynamicResource MmUiFontSize12}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="Foreground" Value="{DynamicResource MmTextSoftBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
 
     <Style Selector="ToggleButton.mm-sidebar-icon">
       <Setter Property="Width" Value="24" />
@@ -48,96 +35,13 @@
       <Setter Property="CornerRadius" Value="4" />
     </Style>
 
-    <Style Selector="TreeView.mm-tree">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="BorderThickness" Value="0" />
-      <Setter Property="Padding" Value="8,2,8,12" />
-      <!-- Без виртуализации каталог на 5000 элементов реализует 5000 строк:
-           замер давал 11 с на раскрытие и 939 МБ рабочего множества. -->
-      <Setter Property="ItemsPanel">
-        <ItemsPanelTemplate>
-          <VirtualizingStackPanel />
-        </ItemsPanelTemplate>
-      </Setter>
-    </Style>
-
-    <Style Selector="TreeView.mm-tree TreeViewItem">
-      <!-- Без этой связки шеврон раскрывает только контейнер: view-model не узнаёт
-           о раскрытии, каталог не читается, и под папкой остаётся пустая строка-заглушка. -->
+    <Style Selector="TreeView.mm-tree.mm-file-tree TreeViewItem">
       <Setter Property="IsExpanded"
               Value="{CompiledBinding IsExpanded, Mode=TwoWay, DataType=vm:FileTreeNodeViewModel}" />
-      <Setter Property="MinHeight" Value="26" />
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="CornerRadius" Value="4" />
-      <Setter Property="Foreground" Value="{DynamicResource MmTextBrush}" />
-      <!-- Тот же панельный шаблон для вложенных уровней: раскрытый большой каталог
-           не должен стоить дороже корневого. -->
-      <Setter Property="ItemsPanel">
-        <ItemsPanelTemplate>
-          <VirtualizingStackPanel />
-        </ItemsPanelTemplate>
-      </Setter>
     </Style>
-
-    <!-- Отступы уровней из макета: 6px у корня, +20px на уровень, шеврон 12px
-         с щелью 6px. Штатный шаблон отводит место под шеврон в каждой строке и
-         добавляет свой отступ вложенности — вместе это давало дыру перед именем,
-         особенно у файлов, у которых шеврона нет вовсе. -->
-    <Style Selector="TreeView.mm-tree TreeViewItem /template/ Panel#PART_ExpandCollapseChevronContainer">
+    <Style Selector="TreeView.mm-tree.mm-file-tree TreeViewItem /template/ Panel#PART_ExpandCollapseChevronContainer">
       <Setter Property="Width"
               Value="{CompiledBinding IsDirectory, DataType=vm:FileTreeNodeViewModel, Converter={x:Static views:TreeChevronWidthConverter.Instance}}" />
-      <Setter Property="Margin"
-              Value="{Binding $parent[TreeViewItem].Level, Converter={x:Static views:TreeLevelIndentConverter.Instance}}" />
-    </Style>
-    <Style Selector="TreeView.mm-tree TreeViewItem /template/ ToggleButton#PART_ExpandCollapseChevron">
-      <Setter Property="Width" Value="12" />
-      <Setter Property="Height" Value="12" />
-      <Setter Property="Margin" Value="0" />
-      <Setter Property="Padding" Value="0" />
-      <Setter Property="HorizontalAlignment" Value="Left" />
-    </Style>
-
-    <!-- Выделение и наведение: без этого TreeViewItem красится системным акцентом,
-         который в тёплой палитре выглядит инородным фиолетовым пятном. -->
-    <Style Selector="TreeView.mm-tree TreeViewItem /template/ Border#PART_LayoutRoot">
-      <Setter Property="Background" Value="Transparent" />
-      <Setter Property="CornerRadius" Value="4" />
-    </Style>
-    <Style Selector="TreeView.mm-tree TreeViewItem:pointerover /template/ Border#PART_LayoutRoot">
-      <Setter Property="Background" Value="{DynamicResource MmSurfaceHoverBrush}" />
-    </Style>
-    <Style Selector="TreeView.mm-tree TreeViewItem:selected /template/ Border#PART_LayoutRoot">
-      <Setter Property="Background" Value="{DynamicResource MmSurfaceHoverBrush}" />
-    </Style>
-    <Style Selector="TreeView.mm-tree TreeViewItem:selected:focus /template/ Border#PART_LayoutRoot">
-      <Setter Property="Background" Value="{DynamicResource MmSurfaceHoverBrush}" />
-    </Style>
-    <Style Selector="TreeView.mm-tree TreeViewItem:selected /template/ ContentPresenter#PART_HeaderPresenter">
-      <Setter Property="Background" Value="Transparent" />
-    </Style>
-
-    <Style Selector="TextBlock.mm-tree-label">
-      <Setter Property="FontFamily" Value="{DynamicResource MmDocumentSansFontFamily}" />
-      <Setter Property="FontSize" Value="{DynamicResource MmUiFontSize12_5}" />
-      <Setter Property="Foreground" Value="{DynamicResource MmTextBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-    </Style>
-    <!-- Не-документ: показан, но не открывается -->
-    <Style Selector="TextBlock.mm-tree-label.inert">
-      <Setter Property="Foreground" Value="{DynamicResource MmTreeInertTextBrush}" />
-    </Style>
-    <!-- Активный документ: акцент даёт планку слева бесплатно через вес и цвет -->
-    <Style Selector="Border.mm-tree-active-bar">
-      <Setter Property="Width" Value="2" />
-      <Setter Property="Margin" Value="-6,4,0,4" />
-      <Setter Property="CornerRadius" Value="1" />
-      <Setter Property="Background" Value="{DynamicResource MmAccentBrush}" />
-    </Style>
-
-    <Style Selector="TextBlock.mm-tree-label.active">
-      <Setter Property="FontWeight" Value="Medium" />
-      <Setter Property="Foreground" Value="{DynamicResource MmTextBrush}" />
     </Style>
 
     <Style Selector="TextBlock.mm-tree-error">
@@ -332,7 +236,7 @@
     </Style>
   </UserControl.Styles>
 
-  <Border Classes="mm-sidebar">
+  <Border Classes="mm-sidebar mm-left-sidebar mm-file-sidebar">
     <Grid RowDefinitions="44,Auto,*,Auto">
 
       <!-- Шапка папки: имя корня и действия с деревом. Меню приложения находится в хедере окна. -->
@@ -341,7 +245,7 @@
             Margin="10,0,8,0"
             VerticalAlignment="Center">
         <TextBlock Grid.Column="0"
-                   Classes="mm-sidebar-root"
+                   Classes="mm-navigation-header"
                    Margin="8,0,0,0"
                    Text="{Binding Workspace.RootDisplayName}"
                    ToolTip.Tip="{Binding Workspace.Folder.RootPath}" />
@@ -431,7 +335,7 @@
            растягивают дерево по ширине текста и обрезаются краем сайдбара. -->
       <TreeView Grid.Row="2"
                 Name="FileTree"
-                Classes="mm-tree"
+                Classes="mm-tree mm-file-tree"
                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                 KeyDown="OnTreeKeyDown"
                 IsVisible="{Binding Workspace.ShowsTree}"

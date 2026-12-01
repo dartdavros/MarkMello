@@ -215,6 +215,7 @@ public sealed class MainWindowSplitterTests(AvaloniaHeadlessFixture fixture)
                     Width = 280
                 };
                 Dispatcher.UIThread.RunJobs();
+                await MainWindowOutlineTests.WaitForLeftOutlineLayoutAsync(shell, window);
                 Assert.True(shell.ShowsSidebar);
                 Layout(window);
 
@@ -246,7 +247,7 @@ public sealed class MainWindowSplitterTests(AvaloniaHeadlessFixture fixture)
     private static ColumnDefinition FileColumn(MainWindow window) => SidebarLayout(window).ColumnDefinitions[0];
 
     private static GridSplitter FileSplitter(MainWindow window)
-        => SidebarLayout(window).Children.OfType<GridSplitter>().Single(s => Grid.GetColumn(s) == 1 && s.Name is null);
+        => window.FindControl<GridSplitter>("FileSidebarSplitter")!;
 
     private static GridSplitter OutlineSplitter(MainWindow window, OutlinePanelSide side)
         => window.FindControl<GridSplitter>(side == OutlinePanelSide.Left ? "OutlineLeftSplitter" : "OutlineRightSplitter")!;

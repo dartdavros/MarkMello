@@ -13,6 +13,15 @@ namespace MarkMello.Presentation.Views;
 /// </summary>
 public partial class OutlinePanelView : UserControl
 {
+    public static readonly StyledProperty<OutlineViewModel?> OutlineSourceProperty =
+        AvaloniaProperty.Register<OutlinePanelView, OutlineViewModel?>(nameof(OutlineSource));
+
+    public OutlineViewModel? OutlineSource
+    {
+        get => GetValue(OutlineSourceProperty);
+        set => SetValue(OutlineSourceProperty, value);
+    }
+
     public OutlinePanelView()
     {
         InitializeComponent();

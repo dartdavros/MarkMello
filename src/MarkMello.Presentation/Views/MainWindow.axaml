@@ -289,20 +289,22 @@
 
         <!-- ContentControl, а не сам контрол: в single-file режиме сайдбара не должно
              быть в визуальном дереве вообще (ADR-0007 Rule 3). -->
-        <ContentControl Grid.Column="0"
-                        IsVisible="{Binding ShowsSidebar}"
-                        Content="{Binding SidebarContent}">
+        <Border Grid.Column="0" Name="SidebarViewport" ClipToBounds="True">
+        <ContentControl Name="SidebarHost">
           <ContentControl.ContentTemplate>
             <DataTemplate x:DataType="vm:ShellViewModel">
               <views:WorkspaceSidebarView />
             </DataTemplate>
           </ContentControl.ContentTemplate>
         </ContentControl>
+        </Border>
 
         <GridSplitter Grid.Column="1"
+                      Name="FileSidebarSplitter"
                       Classes="mm-sidebar-splitter"
+                      Classes.below-tabs="{Binding ShowsTabStrip}"
                       ZIndex="1"
-                      IsVisible="{Binding ShowsSidebar}"
+                      IsVisible="False"
                       DragCompleted="OnSidebarSplitterDragCompleted"
                       ResizeBehavior="PreviousAndNext"
                       ResizeDirection="Columns" />
@@ -314,23 +316,25 @@
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
         <!-- Оглавление (ADR-0008): слева вложенная колонка 0 в OutlineLeftLayout, справа колонка 4; активна одна из двух по стороне. -->
-        <ContentControl Grid.Column="0" Content="{Binding OutlineLeftContent}">
+        <Border Grid.Column="0" Name="OutlineLeftViewport" ClipToBounds="True">
+        <ContentControl Name="OutlineLeftHost">
           <ContentControl.ContentTemplate>
             <DataTemplate x:DataType="vm:OutlineViewModel">
-              <Border Background="{DynamicResource MmSurfaceBrush}"
-                      BorderBrush="{DynamicResource MmBorderBrush}"
-                      BorderThickness="0,0,1,0">
-                <views:OutlinePanelView DataContext="{Binding $parent[Window].DataContext}" />
+              <Border Name="LeftOutlineChrome" Classes="mm-left-sidebar">
+                <views:OutlinePanelView OutlineSource="{Binding #LeftOutlineChrome.((vm:OutlineViewModel)DataContext)}"
+                                        DataContext="{Binding $parent[Window].DataContext}" />
               </Border>
             </DataTemplate>
           </ContentControl.ContentTemplate>
         </ContentControl>
+        </Border>
 
         <GridSplitter Grid.Column="1"
                       Name="OutlineLeftSplitter"
                       Classes="mm-sidebar-splitter"
+                      Classes.below-tabs="{Binding ShowsTabStrip}"
                       ZIndex="1"
-                      IsVisible="{Binding OutlineLeftContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      IsVisible="False"
                       DragCompleted="OnOutlineSplitterDragCompleted"
                       ResizeBehavior="PreviousAndNext"
                       ResizeDirection="Columns" />
