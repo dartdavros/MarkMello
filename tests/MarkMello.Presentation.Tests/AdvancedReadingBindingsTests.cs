@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using MarkMello.Domain;
 using MarkMello.Presentation.Views;
@@ -8,6 +9,52 @@ namespace MarkMello.Presentation.Tests;
 [Collection(AvaloniaHeadlessTestGroup.Name)]
 public sealed class AdvancedReadingBindingsTests(AvaloniaHeadlessFixture fixture)
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public Task LastSettingsRowOpensTheSharedAdvancedDialog(bool fromAppSettings)
+    {
+        return fixture.RunAsync(() =>
+        {
+            var shell = ShellViewModelTests.CreateAdvancedReadingTestShell();
+            UserControl panel;
+            if (fromAppSettings)
+            {
+                shell.OpenAppSettingsCommand.Execute(null);
+                panel = new AppSettingsPanelView();
+            }
+            else
+            {
+                shell.ToggleSettingsCommand.Execute(null);
+                panel = new ReadingSettingsPanelView();
+            }
+
+            var owner = new Window { Width = 900, Height = 700, DataContext = shell, Content = panel };
+            owner.Show();
+            try
+            {
+                Assert.True(shell.HasOpenOverlay);
+                var link = Assert.Single(panel.GetLogicalDescendants().OfType<AdvancedReadingSettingsLinkView>());
+                var rows = Assert.IsType<StackPanel>(link.GetLogicalParent());
+                Assert.Same(link, rows.Children[^1]);
+
+                var button = Assert.IsType<Button>(link.Content);
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+                Assert.False(shell.HasOpenOverlay);
+                var dialog = Assert.IsType<AdvancedReadingSettingsWindow>(Assert.Single(owner.OwnedWindows));
+                Assert.Same(shell, dialog.DataContext);
+                dialog.Close();
+            }
+            finally
+            {
+                owner.Close();
+            }
+
+            return Task.CompletedTask;
+        });
+    }
+
     [Fact]
     public Task SharedTypographyControlsUpdateTheSameReadingPreferencesInBothDirections()
     {

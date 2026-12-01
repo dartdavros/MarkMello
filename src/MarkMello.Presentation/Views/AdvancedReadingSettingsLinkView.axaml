@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MarkMello.Presentation.ViewModels"
+             x:Class="MarkMello.Presentation.Views.AdvancedReadingSettingsLinkView"
+             x:DataType="vm:ShellViewModel">
+  <Button Classes="mm-menu-item" Click="OnAdvancedSettingsClick">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <TextBlock Classes="mm-setting-label" TextWrapping="Wrap" Text="{Binding AdvancedReadingLabel}" />
+      <TextBlock Grid.Column="1" Classes="mm-setting-meta" Text="{Binding MetaOpen}" />
+    </Grid>
+  </Button>
+</UserControl>

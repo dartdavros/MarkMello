@@ -152,6 +152,10 @@
                              Text="{Binding MetaOpen}" />
                 </Grid>
               </Button>
+
+              <Line Classes="mm-setting-divider" StartPoint="0,0.5" EndPoint="1,0.5" />
+
+              <views:AdvancedReadingSettingsLinkView />
             </StackPanel>
           </Border>
           </ScrollViewer>
