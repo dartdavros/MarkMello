@@ -18,7 +18,8 @@ public sealed record ReadingPreferences(
     string? SansFontFamily = null,
     string? MonoFontFamily = null,
     double LetterSpacing = 0,
-    int InterfaceFontSize = ReadingPreferences.DefaultInterfaceFontSize)
+    int InterfaceFontSize = ReadingPreferences.DefaultInterfaceFontSize,
+    bool WideTables = false)
 {
     public const int MinFontSize = 14;
     public const int MaxFontSize = 24;
@@ -80,7 +81,8 @@ public sealed record ReadingPreferences(
             NormalizeFontName(preferences.SansFontFamily),
             NormalizeFontName(preferences.MonoFontFamily),
             NormalizeLetterSpacing(preferences.LetterSpacing),
-            Math.Clamp(preferences.InterfaceFontSize, MinInterfaceFontSize, MaxInterfaceFontSize));
+            Math.Clamp(preferences.InterfaceFontSize, MinInterfaceFontSize, MaxInterfaceFontSize),
+            preferences.WideTables);
     }
 
     public ReadingPreferences Normalize() => Normalize(this);

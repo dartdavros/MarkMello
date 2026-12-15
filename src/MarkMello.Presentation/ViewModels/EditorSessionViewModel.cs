@@ -183,16 +183,8 @@ public sealed class EditorSessionViewModel : ObservableObject, IDisposable
     public ReadingPreferences ReadingPreferences
     {
         get => _readingPreferences;
-        private set
-        {
-            if (SetProperty(ref _readingPreferences, value))
-            {
-                OnPropertyChanged(nameof(DocumentColumnMaxWidth));
-            }
-        }
+        private set => SetProperty(ref _readingPreferences, value);
     }
-
-    public double DocumentColumnMaxWidth => ReadingLayoutMetrics.GetDocumentColumnMaxWidth(ReadingPreferences);
 
     public RenderedMarkdownDocument RenderedPreview
     {

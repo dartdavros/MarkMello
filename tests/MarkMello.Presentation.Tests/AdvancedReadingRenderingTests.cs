@@ -93,6 +93,6 @@ public sealed class AdvancedReadingRenderingTests(AvaloniaHeadlessFixture fixtur
     }
 
     private static MarkdownSelectionTextFragment GetFragment(MarkdownDocumentView view)
-        => Assert.IsType<StackPanel>(Assert.IsType<Border>(view.Content).Child)
+        => Assert.IsAssignableFrom<StackPanel>(Assert.IsAssignableFrom<Border>(view.Content).Child)
             .Children.OfType<MarkdownSelectionTextFragment>().Single();
 }
