@@ -118,6 +118,8 @@ public partial class ShellViewModel
         nameof(ReadingSettingsTooltip),
         nameof(ReadingSizeHint),
         nameof(ReadingSizeLabel),
+        nameof(ReadingWideTablesHint),
+        nameof(ReadingWideTablesLabel),
         nameof(ReadingWidthHint),
         nameof(ReadingWidthLabel),
         nameof(ReadingWidthMedium),
@@ -302,6 +304,8 @@ public partial class ShellViewModel
     public string ReadingSettingsTooltip => _localization["ReadingSettingsTooltip"];
     public string ReadingSizeHint => _localization["ReadingSizeHint"];
     public string ReadingSizeLabel => _localization["ReadingSizeLabel"];
+    public string ReadingWideTablesHint => _localization["ReadingWideTablesHint"];
+    public string ReadingWideTablesLabel => _localization["ReadingWideTablesLabel"];
     public string ReadingWidthHint => _localization["ReadingWidthHint"];
     public string ReadingWidthLabel => _localization["ReadingWidthLabel"];
     public string ReadingWidthMedium => _localization["ReadingWidthMedium"];

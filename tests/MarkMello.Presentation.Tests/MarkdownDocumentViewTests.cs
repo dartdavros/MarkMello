@@ -145,7 +145,7 @@ public sealed class MarkdownDocumentViewTests
         var view = CreateView(document);
 
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         var codeBlock = Assert.IsType<Border>(Assert.Single(root.Children));
         var contentGrid = Assert.IsType<Grid>(codeBlock.Child);
         var body = Assert.IsType<StackPanel>(contentGrid.Children[0]);
@@ -186,7 +186,7 @@ public sealed class MarkdownDocumentViewTests
         var view = CreateView(document);
 
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         var fragment = Assert.IsType<MarkdownImageFlowFragment>(Assert.Single(root.Children));
 
         view.SelectAll();
@@ -325,7 +325,7 @@ public sealed class MarkdownDocumentViewTests
     private static Control[] GetBlockControls(MarkdownDocumentView view)
     {
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         return root.Children.ToArray();
     }
 
@@ -556,7 +556,7 @@ public sealed class MarkdownDocumentViewTests
     private static int GetMatchCount(MarkdownDocumentView view, string query)
     {
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         var textMap = MarkdownDocumentTextMap.Create(view.Document!);
         return MarkdownTextSearch.FindAll(textMap.Text, query).Count;
     }
@@ -564,7 +564,7 @@ public sealed class MarkdownDocumentViewTests
     private static IEnumerable<MarkdownSelectionTextFragment> GetTextFragments(MarkdownDocumentView view)
     {
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         return root.Children.OfType<MarkdownSelectionTextFragment>();
     }
 
@@ -579,7 +579,7 @@ public sealed class MarkdownDocumentViewTests
         where T : Control
     {
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         return Assert.IsType<T>(Assert.Single(root.Children));
     }
 

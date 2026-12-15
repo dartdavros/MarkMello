@@ -91,7 +91,7 @@ public sealed partial class MarkdownDocumentView
         return new Border
         {
             Classes = { "mm-md-table" },
-            Child = grid,
+            Child = ReadingPreferences.WideTables ? new MarkdownTableScrollViewer(grid) : grid,
             // Design `.mm-table` margin is 1.4em top and bottom.
             Margin = new Thickness(0, (int)(ReadingPreferences.FontSize * 1.4), 0, (int)(ReadingPreferences.FontSize * 1.4))
         };

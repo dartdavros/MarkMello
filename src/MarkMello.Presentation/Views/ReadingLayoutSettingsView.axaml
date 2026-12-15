@@ -43,6 +43,19 @@
       </Border>
     </StackPanel>
 
+    <Line Classes="mm-setting-divider" StartPoint="0,0.5" EndPoint="1,0.5" />
+    <Border Classes="mm-setting-row">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Classes="mm-setting-label" Text="{Binding ReadingWideTablesLabel}" />
+          <TextBlock Classes="mm-setting-hint" TextWrapping="Wrap" Text="{Binding ReadingWideTablesHint}" />
+        </StackPanel>
+        <CheckBox Grid.Column="1"
+                  VerticalAlignment="Center"
+                  AutomationProperties.Name="{Binding ReadingWideTablesLabel}"
+                  IsChecked="{Binding WideTablesSetting, Mode=TwoWay}" />
+      </Grid>
+    </Border>
 
     <StackPanel Spacing="0">
       <Line Classes="mm-setting-divider"

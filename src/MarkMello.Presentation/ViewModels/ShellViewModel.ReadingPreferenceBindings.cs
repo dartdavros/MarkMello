@@ -51,7 +51,11 @@ public partial class ShellViewModel
         }
     }
 
-    public double DocumentColumnMaxWidth => ReadingLayoutMetrics.GetDocumentColumnMaxWidth(ReadingPreferences);
+    public bool WideTablesSetting
+    {
+        get => ReadingPreferences.WideTables;
+        set => ApplyReadingPreferences(ReadingPreferences with { WideTables = value });
+    }
 
     public double ContentWidthSetting
     {

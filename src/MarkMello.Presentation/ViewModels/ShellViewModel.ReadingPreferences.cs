@@ -22,7 +22,7 @@ public partial class ShellViewModel
         OnPropertyChanged(nameof(FontSizeSetting));
         OnPropertyChanged(nameof(LineHeightSetting));
         OnPropertyChanged(nameof(ContentWidthSetting));
-        OnPropertyChanged(nameof(DocumentColumnMaxWidth));
+        OnPropertyChanged(nameof(WideTablesSetting));
         OnPropertyChanged(nameof(FontSizeLabel));
         OnPropertyChanged(nameof(LineHeightLabel));
         OnPropertyChanged(nameof(IsSerifFontSelected));

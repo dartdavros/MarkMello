@@ -17,7 +17,8 @@ public sealed class JsonSettingsStoreTests
                 19,
                 1.8,
                 ReadingPreferences.WideContentWidth,
-                DocumentMinimapMode.On);
+                DocumentMinimapMode.On,
+                WideTables: true);
 
             await store.SavePreferencesAsync(expectedPreferences);
             await store.SaveThemeAsync(ThemeMode.Dark);
@@ -59,6 +60,7 @@ public sealed class JsonSettingsStoreTests
             Assert.Equal(ReadingPreferences.Default, preferences);
             Assert.Equal(ThemeMode.System, theme);
             Assert.Equal(DocumentMinimapMode.Auto, preferences.DocumentMinimapMode);
+            Assert.False(preferences.WideTables);
             Assert.Equal(AppLanguage.System, language);
             Assert.Null(windowPlacement);
         }
@@ -112,7 +114,7 @@ public sealed class JsonSettingsStoreTests
 
 
     [Fact]
-    public async Task LoadUsesAutoMinimapModeWhenLegacySettingsHaveNoMinimapMode()
+    public async Task LoadUsesAutoMinimapAndStandardTablesForLegacySettings()
     {
         var rootDirectory = CreateTempDirectory();
         const string json = """
@@ -135,6 +137,7 @@ public sealed class JsonSettingsStoreTests
             var preferences = await store.LoadPreferencesAsync();
 
             Assert.Equal(DocumentMinimapMode.Auto, preferences.DocumentMinimapMode);
+            Assert.False(preferences.WideTables);
         }
         finally
         {

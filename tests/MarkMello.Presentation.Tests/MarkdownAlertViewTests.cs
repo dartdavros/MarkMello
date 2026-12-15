@@ -85,5 +85,5 @@ public sealed class MarkdownAlertViewTests(AvaloniaHeadlessFixture fixture)
 
     private static MarkdownAlertBlockView GetAlert(MarkdownDocumentView view)
         => Assert.IsType<MarkdownAlertBlockView>(Assert.Single(
-            Assert.IsType<StackPanel>(Assert.IsType<Border>(view.Content).Child).Children));
+            Assert.IsAssignableFrom<StackPanel>(Assert.IsAssignableFrom<Border>(view.Content).Child).Children));
 }

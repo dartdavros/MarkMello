@@ -54,12 +54,7 @@ public sealed partial class MarkdownDocumentView : UserControl
     private static readonly DataFormat<byte[]> WindowsHtmlClipboardFormat = DataFormat.CreateBytesPlatformFormat("HTML Format");
     private static readonly DataFormat<byte[]> HtmlClipboardFormat = DataFormat.CreateBytesPlatformFormat("text/html");
 
-    private readonly StackPanel _root = new()
-    {
-        Orientation = Orientation.Vertical,
-        Spacing = 0,
-        HorizontalAlignment = HorizontalAlignment.Stretch
-    };
+    private readonly MarkdownBlockStack _root = new();
     private readonly Border _viewport = new()
     {
         Background = Brushes.Transparent,
@@ -166,6 +161,12 @@ public sealed partial class MarkdownDocumentView : UserControl
     {
         get => GetValue(DocumentPaddingProperty);
         set => SetValue(DocumentPaddingProperty, value);
+    }
+
+    public double WideTableRightInset
+    {
+        get => _root.WideTableRightInset;
+        set => _root.WideTableRightInset = value;
     }
 
     public IImageSourceResolver? ImageSourceResolver

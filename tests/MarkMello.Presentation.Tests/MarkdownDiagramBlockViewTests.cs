@@ -237,7 +237,7 @@ public sealed class MarkdownDiagramBlockViewTests
         };
 
         var viewport = Assert.IsType<Border>(view.Content);
-        var root = Assert.IsType<StackPanel>(viewport.Child);
+        var root = Assert.IsAssignableFrom<StackPanel>(viewport.Child);
         return Assert.Single(root.Children);
     }
 }

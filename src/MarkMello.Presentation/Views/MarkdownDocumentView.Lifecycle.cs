@@ -54,6 +54,11 @@ public sealed partial class MarkdownDocumentView
         [
             new DoubleTransition
             {
+                Property = MarkdownBlockStack.ColumnWidthProperty,
+                Duration = TimeSpan.FromMilliseconds(180)
+            },
+            new DoubleTransition
+            {
                 Property = Visual.OpacityProperty,
                 Duration = TimeSpan.FromMilliseconds(140),
                 Easing = new CubicEaseOut()
@@ -111,6 +116,7 @@ public sealed partial class MarkdownDocumentView
 
     private void RefreshForReadingPreferencesChange()
     {
+        _root.ColumnWidth = ReadingPreferences.Normalize(ReadingPreferences).ContentWidth;
         DocumentRenderInvalidated?.Invoke(this, EventArgs.Empty);
         _readingPreferencesRefreshCts?.Cancel();
         var cts = new CancellationTokenSource();
